@@ -1,5 +1,7 @@
 # Thai Sign Language Recognition (Isolated Signs)
 
+[![CI](https://github.com/Weerapong789-Dev/ai_thai_sign_trans/actions/workflows/ci.yml/badge.svg)](https://github.com/Weerapong789-Dev/ai_thai_sign_trans/actions/workflows/ci.yml)
+
 Real-time recognition of **26 Thai Sign Language (TSL) signs** (greetings and basic conversation) from a
 regular webcam. The pipeline extracts body, hand and face keypoints with **MediaPipe Holistic**, turns them
 into compact motion features, and classifies each sign with a small **1D-CNN** (~55k parameters). A
