@@ -37,7 +37,7 @@ sending only keypoints, would cut bandwidth but needs a heavy client-side librar
 ## 2. Repository layout
 
 ```
-ai_thai_sign_trans/
+thai-sign-language-recognition/
 ├── backend/                 the deployed service (FastAPI + WebSocket, Docker)
 │   ├── app/                 main.py, config.py, model.py, pipeline.py, gesture.py, session.py
 │   ├── models/              deployed model files (copied from ml/output/)
