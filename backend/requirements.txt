@@ -1,0 +1,18 @@
+# torch is deliberately not listed: the Dockerfile installs a pinned CPU-only wheel first, which is far
+# smaller than the default CUDA build. Outside Docker, install it yourself (see README.md).
+fastapi>=0.115,<0.116
+uvicorn[standard]>=0.30,<0.31
+websockets>=12.0
+opencv-python-headless>=4.8,<5
+# Pinned exactly: newer releases (0.10.30+) no longer expose mediapipe.solutions in the Linux wheel.
+mediapipe==0.10.21
+numpy>=1.24,<2
+pandas>=2.0,<3
+scipy>=1.10
+# The scaler in models/ was saved with scikit-learn 1.9.0; loading it with another version prints an
+# InconsistentVersionWarning. 1.9 needs Python >= 3.11 (Docker); on Python 3.10 the newest is 1.7.x,
+# which loads the scaler correctly but prints that warning.
+scikit-learn==1.9.0; python_version >= "3.11"
+scikit-learn>=1.7,<1.8; python_version < "3.11"
+joblib>=1.3
+python-dotenv>=1.0

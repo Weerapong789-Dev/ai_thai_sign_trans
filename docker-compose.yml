@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    image: sign-lang-backend
+    ports:
+      - "8000:8000"
+    # Optional: copy backend/.env.example to backend/.env to override thresholds / ALLOWED_ORIGINS
+    env_file:
+      - path: ./backend/.env
+        required: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  frontend:
+    build: ./frontend
+    image: sign-lang-frontend
+    ports:
+      - "5173:80"
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy

@@ -1,0 +1,95 @@
+{
+  "n_samples": 828,
+  "n_classes": 26,
+  "n_splits": 5,
+  "best_model": "1D-CNN",
+  "lightgbm": {
+    "per_fold": [
+      {
+        "fold": 0,
+        "accuracy": 0.8132530120481928,
+        "f1_macro": 0.8075237608043039,
+        "f1_weighted": 0.8087272460589257,
+        "best_iteration": 219
+      },
+      {
+        "fold": 1,
+        "accuracy": 0.8313253012048193,
+        "f1_macro": 0.8314369454075338,
+        "f1_weighted": 0.8291106218374112,
+        "best_iteration": 287
+      },
+      {
+        "fold": 2,
+        "accuracy": 0.8795180722891566,
+        "f1_macro": 0.8766146246915477,
+        "f1_weighted": 0.8769678781726974,
+        "best_iteration": 300
+      },
+      {
+        "fold": 3,
+        "accuracy": 0.8242424242424242,
+        "f1_macro": 0.8196958782663712,
+        "f1_weighted": 0.8203030432681432,
+        "best_iteration": 300
+      },
+      {
+        "fold": 4,
+        "accuracy": 0.8727272727272727,
+        "f1_macro": 0.8683033902669531,
+        "f1_weighted": 0.8680618105976958,
+        "best_iteration": 226
+      }
+    ],
+    "accuracy_mean": 0.844213216502373,
+    "accuracy_std": 0.029928871548113516,
+    "f1_macro_mean": 0.8407149198873419,
+    "f1_weighted_mean": 0.8406341199869747,
+    "final_model_path": "output/models/final_lgbm_model.pkl"
+  },
+  "cnn": {
+    "per_fold": [
+      {
+        "fold": 0,
+        "accuracy": 0.8734939759036144,
+        "f1_macro": 0.8667742513896359,
+        "f1_weighted": 0.8688144185132137,
+        "stopped_epoch": 66
+      },
+      {
+        "fold": 1,
+        "accuracy": 0.8674698795180723,
+        "f1_macro": 0.8673923361706167,
+        "f1_weighted": 0.8659847593936891,
+        "stopped_epoch": 103
+      },
+      {
+        "fold": 2,
+        "accuracy": 0.9457831325301205,
+        "f1_macro": 0.9449793795947643,
+        "f1_weighted": 0.9466256634931334,
+        "stopped_epoch": 93
+      },
+      {
+        "fold": 3,
+        "accuracy": 0.9151515151515152,
+        "f1_macro": 0.9159155324313696,
+        "f1_weighted": 0.917182662851112,
+        "stopped_epoch": 100
+      },
+      {
+        "fold": 4,
+        "accuracy": 0.9030303030303031,
+        "f1_macro": 0.8989411229795845,
+        "f1_weighted": 0.8991892450983361,
+        "stopped_epoch": 67
+      }
+    ],
+    "accuracy_mean": 0.900985761226725,
+    "accuracy_std": 0.03197954736272452,
+    "f1_macro_mean": 0.898800524513194,
+    "f1_weighted_mean": 0.8995593498698969,
+    "final_model_path": "output/models/final_cnn_model.pth",
+    "final_scaler_path": "output/models/final_cnn_scaler.pkl"
+  }
+}

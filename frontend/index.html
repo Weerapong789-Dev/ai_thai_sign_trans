@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thai Sign Language Recognition</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- All visible text is set by js/main.js from js/strings.js. -->
+<div id="controls">
+  <label id="urlLabel" for="wsUrl"></label>
+  <input id="wsUrl" />
+  <button id="startBtn"></button>
+  <button id="stopBtn" disabled></button>
+  <span id="connState"></span>
+  <span id="serverMsg" class="bad"></span>
+</div>
+
+<div id="wrap">
+  <video id="video" autoplay playsinline muted></video>
+  <div id="overlay">
+    <canvas id="canvas"></canvas>
+    <div id="topbar">
+      <div id="statusRow"><span id="fpsText">-- fps</span><span id="statusBadge"></span></div>
+      <div id="mainRow">
+        <span id="label"></span>
+        <div id="barTrack">
+          <div id="barFill"></div>
+          <div id="barTick"></div>
+          <div id="barTickLabel"></div>
+        </div>
+        <span id="pct">0.0%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

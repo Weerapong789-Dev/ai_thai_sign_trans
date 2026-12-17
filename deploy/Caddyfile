@@ -1,0 +1,13 @@
+# Single-server production setup (see docs/DEPLOYMENT.md, section 5.5).
+# Replace your-domain.example.com with your real domain; Caddy then gets a Let's Encrypt certificate itself.
+# The page and the API share one origin, so frontend/js/config.js can keep BACKEND_WS_URL = "".
+# Remember to set ALLOWED_ORIGINS=https://<your-domain> in backend/.env.
+your-domain.example.com {
+	@api path /ws/infer /health /classes
+	reverse_proxy @api localhost:8000
+
+	root * /home/ec2-user/sign-lang-app/frontend
+	file_server {
+		hide Dockerfile README.md templates
+	}
+}

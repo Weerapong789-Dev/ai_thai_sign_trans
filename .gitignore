@@ -1,0 +1,39 @@
+# ---- Python / environments ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- Node (future frontend tooling) ----
+node_modules/
+
+# ---- Secrets / local config ----
+.env
+!.env.example
+*.pem
+*.key
+
+# ---- OS / editor ----
+.DS_Store
+.claude/
+.vscode/
+.idea/
+
+# ---- Raw dataset (people on video + third-party clips; not redistributable) ----
+ml/data/
+
+# ---- Derived data containing people's faces or landmarks ----
+ml/output/qa_outliers/
+ml/output/qa_normal/
+ml/output/skeleton_overlay_*.mp4
+ml/output/features.npz
+ml/output/prepared/*.npz
+ml/output/outlier_report.csv
+
+# ---- Unpublished thesis material ----
+*.docx
+ml/notebooks/experiments/
+ml/output/thesis_ch4/
+ml/output/thesis_ch4_quickrun/
